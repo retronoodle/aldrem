@@ -1,6 +1,6 @@
 /* Shared Nuklear configuration: every translation unit that touches Nuklear
  * includes this so the structs, flags and inline helpers agree. Exactly one TU
- * (main.c) defines NK_IMPLEMENTATION before including it. */
+ * (src/main.c) defines NK_IMPLEMENTATION before including it. */
 #ifndef MP_NUKLEAR_CONFIG_H
 #define MP_NUKLEAR_CONFIG_H
 

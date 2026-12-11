@@ -37,7 +37,10 @@ SRC := src/main.c src/playback.c src/track.c src/track_wav.c src/track_mp3.c \
        src/track_flac.c src/track_ogg.c src/track_aiff.c src/file_browser.c \
        src/playlist.c src/theme.c src/vu.c src/viz.c src/visualizer.c src/settings.c src/finder.c \
        src/net.c src/radio.c src/radio_search.c src/favorites.c src/track_stream.c \
-       src/track_stream_aac.c src/tags.c vendor/stb_vorbis.c
+       src/track_stream_aac.c src/tags.c \
+       src/ui/ui_common.c src/ui/transport.c src/ui/playlist_panel.c \
+       src/ui/meter.c src/ui/dialogs.c src/ui/radio_dialog.c src/ui/viz_panel.c \
+       vendor/stb_vorbis.c
 OBJ := $(patsubst %.c,build/obj/%.o,$(SRC))
 
 # Runtime window icon: rendered from packaging/aldrem.svg and baked into the
@@ -74,7 +77,9 @@ endif
 HDR := src/playback.h src/track.h src/track_internal.h src/track_stream_internal.h \
        src/file_browser.h src/playlist.h src/theme.h src/vu.h src/viz.h src/visualizer.h src/settings.h \
        src/finder.h src/net.h src/tags.h src/radio.h src/radio_search.h src/favorites.h vendor/jsmn.h \
-       src/nuklear_config.h vendor/nuklear.h \
+       src/nuklear_config.h src/ui/ui_common.h src/ui/transport.h \
+       src/ui/playlist_panel.h src/ui/meter.h src/ui/dialogs.h \
+       src/ui/radio_dialog.h src/ui/viz_panel.h vendor/nuklear.h \
        vendor/nuklear_sdl_renderer.h vendor/minimp3.h vendor/dr_flac.h \
        vendor/stb_vorbis.c
 
@@ -115,7 +120,7 @@ build/obj/%.o: %.c | build-obj
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 build-obj:
-	@mkdir -p build/obj build/obj/src build/obj/vendor
+	@mkdir -p build/obj build/obj/src build/obj/src/ui build/obj/vendor
 
 run: $(TARGET)
 	./$(TARGET)

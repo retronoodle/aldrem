@@ -43,7 +43,14 @@ Useful targets: `make run`, `make install` (`PREFIX=...` to relocate), `make app
 
 | File | Role |
 |------|------|
-| `src/main.c` | SDL window, event loop, Nuklear UI, global shortcuts |
+| `src/main.c` | SDL window, event loop, global shortcuts, the Nuklear implementation |
+| `src/ui/ui_common.*` | shared UI pieces: column, font/DPI, drop and save-as helpers, `UiButtons` |
+| `src/ui/transport.c` | the dock's time, seek, transport and volume rows |
+| `src/ui/playlist_panel.c` | the Playlist band: heading, toolbar, scrolling rows |
+| `src/ui/meter.c` | level meter band pinned to the frame's top-right corner |
+| `src/ui/dialogs.c` | Save-as and Find-audio dialogs |
+| `src/ui/radio_dialog.c` | Radio dialog: station search and favorites |
+| `src/ui/viz_panel.c` | Visualizer band and its fullscreen view |
 | `src/playback.c` | audio device, decoder thread, ring buffer, volume, seeking |
 | `src/playlist.c` | queue model, `.m3u` read/write, autosave, auto-advance |
 | `src/vu.c` | level-meter maths (dB mapping, ballistics); pure, no SDL |
